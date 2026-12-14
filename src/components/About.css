@@ -1,0 +1,217 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-bio {
+  padding: 3rem;
+  text-align: left;
+}
+
+.bio-header h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+  color: var(--text-bright);
+}
+
+.bio-paragraph {
+  font-size: 1rem;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+.violet-strong {
+  color: var(--neon-cyan) !important;
+  font-weight: 700;
+}
+
+.details-list {
+  border-top: 1px solid var(--border-light);
+  padding-top: 2rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.details-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.details-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.details-value {
+  color: var(--text-bright);
+  font-weight: 600;
+}
+
+.details-value.link {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.details-value.link:hover {
+  text-decoration: underline;
+  color: var(--neon-violet);
+}
+
+/* Anchors Styling */
+.about-anchors-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.anchors-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.anchors-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.anchor-card {
+  padding: 1.5rem;
+  display: flex;
+  align-items: start;
+  gap: 1.25rem;
+  border-radius: 16px;
+}
+
+/* Color accents */
+.anchors-grid .anchor-card:nth-child(1) {
+  border-left: 3px solid var(--neon-violet);
+}
+.anchors-grid .anchor-card:nth-child(1):hover {
+  border-color: var(--neon-violet);
+  box-shadow: var(--card-shadow-hover);
+}
+.anchors-grid .anchor-card:nth-child(1) .anchor-icon-wrapper {
+  color: var(--neon-violet);
+  background: var(--bg-grad-1);
+  border-color: var(--border-glow);
+}
+
+.anchors-grid .anchor-card:nth-child(2) {
+  border-left: 3px solid var(--neon-cyan);
+}
+.anchors-grid .anchor-card:nth-child(2):hover {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--card-shadow-hover);
+}
+.anchors-grid .anchor-card:nth-child(2) .anchor-icon-wrapper {
+  color: var(--neon-cyan);
+  background: var(--bg-grad-2);
+  border-color: var(--border-glow);
+}
+
+.anchors-grid .anchor-card:nth-child(3) {
+  border-left: 3px solid var(--neon-magenta);
+}
+.anchors-grid .anchor-card:nth-child(3):hover {
+  border-color: var(--neon-magenta);
+  box-shadow: var(--card-shadow-hover);
+}
+.anchors-grid .anchor-card:nth-child(3) .anchor-icon-wrapper {
+  color: var(--neon-magenta);
+  background: var(--bg-grad-1);
+  border-color: var(--border-glow);
+}
+
+.anchor-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.anchor-info h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-bright);
+}
+
+.anchor-info p {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .about-bio {
+    padding: 2rem;
+  }
+}
+
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .about-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .stat-card {
+    padding: 1.5rem;
+  }
+  .stat-number {
+    font-size: 2rem;
+  }
+}

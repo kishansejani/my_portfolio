@@ -1,0 +1,301 @@
+.case-study-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  padding: 3.5rem;
+  text-align: left;
+  align-items: center;
+  border-radius: 20px;
+  min-width: 0;
+}
+
+.case-study-card:hover {
+  border-color: var(--neon-violet);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.case-badge {
+  display: inline-block;
+  background: rgba(140, 82, 255, 0.08);
+  border: 1px solid rgba(140, 82, 255, 0.2);
+  color: var(--neon-violet);
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.case-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--text-bright);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.case-desc {
+  font-size: 1rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.case-challenge,
+.case-solution {
+  margin-bottom: 1.5rem;
+}
+
+.challenge-title,
+.solution-title {
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.challenge-title { color: var(--neon-orange); }
+.solution-title { color: var(--neon-cyan); }
+
+.case-challenge p,
+.case-solution p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.case-specs {
+  border-top: 1px solid var(--border-light);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.spec-item {
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.spec-item strong {
+  color: var(--text-bright);
+}
+
+/* IDE Panel Styling */
+.case-study-visual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ide-panel {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.ide-panel:hover {
+  border-color: var(--neon-cyan);
+}
+
+.ide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ide-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ide-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ide-tab-btn:hover {
+  color: var(--text-bright);
+}
+
+.ide-tab-btn.active {
+  background: rgba(0, 240, 255, 0.08);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.ide-indicator {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.ide-body {
+  background: var(--bg-code, var(--bg-surface));
+  padding: 1.5rem 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 250px;
+  text-align: left;
+  max-width: 100%;
+}
+
+.ide-code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.code-line {
+  display: flex;
+  white-space: pre;
+  min-width: max-content;
+}
+
+.line-num-marker {
+  display: inline-block;
+  width: 24px;
+  color: var(--text-muted);
+  margin-right: 1rem;
+  text-align: right;
+  user-select: none;
+  font-size: 0.75rem;
+}
+
+/* Token Styles */
+.code-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.code-keyword {
+  color: var(--code-keyword);
+}
+
+.code-function {
+  color: var(--code-function);
+}
+
+/* IDE Performance Metrics Footer */
+.ide-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-surface);
+}
+
+.ide-metric {
+  padding: 1.25rem 0.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border-light);
+}
+
+.ide-metric:last-child {
+  border-right: none;
+}
+
+.ide-metric-val {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--neon-cyan);
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+.ide-metric-lbl {
+  font-size: 0.7rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  margin-top: 0.2rem;
+  display: block;
+}
+
+@media (max-width: 992px) {
+  .case-study-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+  .ide-panel {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .case-study-card {
+    padding: 1rem;
+    gap: 1.25rem;
+    border-radius: 14px;
+  }
+  .case-title {
+    font-size: 1.5rem;
+  }
+  .case-desc {
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+  }
+  .challenge-title,
+  .solution-title {
+    font-size: 0.95rem;
+  }
+  .case-challenge p,
+  .case-solution p {
+    font-size: 0.88rem;
+  }
+  .case-specs {
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+  .ide-body {
+    min-height: 160px;
+    padding: 1rem 0.75rem;
+    font-size: 0.72rem;
+  }
+  .ide-metric {
+    padding: 0.85rem 0.25rem;
+  }
+  .ide-metric-val {
+    font-size: 1.1rem;
+  }
+  .ide-metric-lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+  .ide-header {
+    padding: 0.4rem 0.75rem;
+  }
+  .ide-tab-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+  }
+}

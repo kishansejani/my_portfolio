@@ -1,0 +1,285 @@
+.navbar {
+  position: fixed;
+  top: 1.5rem;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: calc(100% - 3rem);
+  max-width: 1200px;
+  z-index: 1000;
+  padding: 0.8rem 2rem;
+  transition: var(--transition-smooth);
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: 50px;
+}
+
+.navbar.scrolled {
+  top: 0.75rem;
+  background: var(--bg-surface);
+  border-color: var(--border-glow);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    0 0 20px var(--bg-grad-1);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-bright);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Desktop: show KS. | Mobile: show full name */
+.logo-short { display: inline; }
+.logo-full  { display: none; }
+
+.logo-dot {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+  -webkit-text-fill-color: var(--neon-cyan);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  padding: 0.45rem 0.9rem;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nav-link:hover {
+  color: var(--text-bright);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-link.active {
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.navbar-cta-btn {
+  background: linear-gradient(135deg, var(--neon-violet), var(--neon-magenta));
+  border: none;
+  color: #ffffff;
+  padding: 0.45rem 1.15rem;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: 0 3px 12px rgba(109, 40, 217, 0.3);
+}
+
+.navbar-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(109, 40, 217, 0.45);
+  opacity: 0.9;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-bright);
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 320px;
+  height: 100vh;
+  background: var(--bg-surface-solid);
+  border-left: 1px solid var(--border-light);
+  z-index: 999;
+  padding: 7rem 2rem 2rem;
+  transition: var(--transition-smooth);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-drawer.open {
+  right: 0;
+}
+
+/* Close button inside drawer */
+.drawer-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: var(--bg-grad-1);
+  border: 1px solid var(--border-glow);
+  color: var(--text-bright);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.drawer-close-btn:hover {
+  background: var(--neon-violet);
+  color: #fff;
+  border-color: var(--neon-violet);
+  transform: rotate(90deg);
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mobile-nav-link {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--neon-cyan);
+  padding-left: 0.5rem;
+}
+
+.mobile-cta-btn {
+  background: linear-gradient(135deg, var(--neon-violet), var(--neon-magenta));
+  color: #ffffff;
+  padding: 0.8rem;
+  border-radius: 30px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+/* Mobile wrapper - hidden by default, shown at 992px breakpoint */
+.mobile-actions-wrapper {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .navbar-links {
+    display: none;
+  }
+  .mobile-toggle {
+    display: block;
+  }
+  .navbar {
+    top: 1rem;
+    padding: 0.6rem 1.5rem;
+  }
+  .mobile-actions-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  /* Switch logo to full name on mobile */
+  .logo-short { display: none; }
+  .logo-full  { display: inline; }
+  .navbar-logo { font-size: 1.2rem; letter-spacing: 0.02em; }
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--text-bright);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0.4rem;
+  border-radius: 50%;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--border-light);
+  color: var(--neon-violet);
+}
+
+/* Make the theme toggle clearly visible on mobile */
+@media (max-width: 992px) {
+  .theme-toggle-btn {
+    background: var(--border-light);
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-glow);
+  }
+  .theme-toggle-btn:hover {
+    background: var(--bg-grad-1);
+    border-color: var(--neon-violet);
+    color: var(--neon-violet);
+  }
+}
+
+/* --- Light Mode Navbar Button Overrides --- */
+[data-theme="light"] .navbar-cta-btn {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.2);
+  color: #ffffff;
+}
+
+[data-theme="light"] .navbar-cta-btn:hover {
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  box-shadow: 0 5px 16px rgba(109, 40, 217, 0.3);
+  opacity: 1;
+}
+
+[data-theme="light"] .mobile-cta-btn {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 3px 12px rgba(124, 58, 237, 0.2);
+  color: #ffffff;
+}
